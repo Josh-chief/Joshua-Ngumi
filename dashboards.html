@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards | Joshua Ngumi</title>
+<meta name="description" content="Interactive dashboards by Joshua Ngumi that you can click through.">
+<meta name="theme-color" content="#F3F5F2">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+</head>
+
+<body>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1>Dashboards</h1>
+    <p class="lede">Interactive work you can click through. Filter, hover and explore.</p>
+  </div>
+</section>
+
+<!-- ==========================================================
+     DASHBOARDS
+     EDIT: each dashboard is one <div class="embed-block">.
+
+     To show a live dashboard:
+       1. Publish it. Power BI: File, Embed report, Publish to web (public). Tableau Public: Share, Copy embed code.
+       2. Copy the <iframe ...> code it gives you.
+       3. In the block below, replace the whole <div class="embed">...</div> with:
+            <div class="embed embed--filled"> PASTE THE IFRAME CODE HERE </div>
+          Make sure the iframe has no fixed width or height. The page sizes it for you.
+
+     Only publish data that is safe for anyone on the internet to see.
+     Do not publish employer or citizen data that is not already public.
+     ========================================================== -->
+<section class="band">
+  <div class="wrap">
+
+    <div class="embed-block">
+      <h3>[Dashboard name]</h3>
+      <p>[One or two sentences: who it is for, what question it answers and how to use it.]</p>
+      <div class="embed">
+        <p>Your dashboard shows here. See the comment in dashboards.html for how to add it.</p>
+      </div>
+      <p class="embed-links"><a class="text-link" href="#">Open full screen</a></p>
+    </div>
+
+    <div class="embed-block">
+      <h3>[Second dashboard name]</h3>
+      <p>[One or two sentences: who it is for, what question it answers and how to use it.]</p>
+      <div class="embed">
+        <p>Your dashboard shows here. See the comment in dashboards.html for how to add it.</p>
+      </div>
+      <p class="embed-links"><a class="text-link" href="#">Open full screen</a></p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
