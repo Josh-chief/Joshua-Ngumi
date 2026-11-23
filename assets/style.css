@@ -184,7 +184,7 @@ section[id] { scroll-margin-top: 2rem; }
 .hero { padding-block: clamp(2.5rem, 6vw, 4rem) 0; }
 .hero-grid {
   display: grid; grid-template-columns: minmax(0, 1fr) 9rem;
-  gap: clamp(1.5rem, 5vw, 3.5rem); align-items: start;
+  gap: clamp(1.5rem, 4vw, 2.25rem); align-items: start;
 }
 .hero h1 {
   font-size: clamp(2.25rem, 5vw, 2.9rem);
@@ -236,12 +236,12 @@ section[id] { scroll-margin-top: 2rem; }
 .selected .lede { margin-top: .35rem; font-size: 1rem; }
 .selected .projects { margin-top: 1.75rem; gap: 2.25rem 1.5rem; }
 
-/* Photo frame. Add your own photo: see README, "Add your photo". */
+/* Photo: small, plain, top edge level with the name */
 .portrait {
-  aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+  aspect-ratio: 8 / 9; display: grid; place-items: center; overflow: hidden;
+  margin: 0; background: var(--surface);
 }
-.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .initials { font-family: var(--font-display); font-weight: 800; font-size: 2.5rem; color: var(--green); }
 
 /* ==========================================================
@@ -524,7 +524,7 @@ section[id] { scroll-margin-top: 2rem; }
 }
 @media (max-width: 760px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .portrait { order: -1; width: 7rem; }
+  .portrait { order: -1; width: 8rem; }
   .pub { grid-template-columns: 1fr; }
   .pub .thumb { max-width: 22rem; }
 }
