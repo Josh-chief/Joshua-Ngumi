@@ -13,7 +13,7 @@
               To find coordinates, right-click a place in Google Maps and click the numbers. */
   var TRIPS = [
     {
-      country: "Kenya", period: "", places: [
+      country: "Kenya", period: "Home", places: [
       ]
     },
     {

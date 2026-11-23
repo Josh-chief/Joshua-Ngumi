@@ -13,10 +13,10 @@
     /* Icons at the top right of every page. Delete a line to remove an icon.
        icon can be: linkedin, github, x, mail */
     social: [
-      { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/your-handle" },
+      { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/joshua-ngumi-788442221/" },
       { label: "GitHub", icon: "github", url: "https://github.com/your-username" },
       { label: "X", icon: "x", url: "https://x.com/your-handle" },
-      { label: "Email", icon: "mail", url: "mailto:you@example.com" }
+      { label: "Email", icon: "mail", url: "mailto: joshmngumi@gmail.com" }
     ],
 
     /* The menu: [label, file]. Remove a line to hide a page from the menu. */
@@ -65,13 +65,13 @@
 
     header.innerHTML =
       '<a class="skip" href="#main">Skip to content</a>' +
-      '<div class="wrap top"><a class="brand" href="index.html">' + esc(SITE.name) + "</a>" +
-      '<ul class="icons">' + icons +
-      '<li><button type="button" class="theme-toggle" id="theme-toggle">' +
+      '<div class="wrap top">' +
+      '<ul class="icons">' + icons + "</ul>" +
+      '<div class="top-right"><nav aria-label="Main"><ul class="nav">' + links + "</ul></nav>" +
+      '<button type="button" class="theme-toggle" id="theme-toggle">' +
       '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>' +
       '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' +
-      "</button></li></ul></div>" +
-      '<nav class="wrap" aria-label="Main"><ul class="nav">' + links + "</ul></nav>";
+      "</button></div></div>";
   }
 
   /* Dark / light switch. The choice is remembered in this browser. */
@@ -99,6 +99,21 @@
   if (footer) {
     footer.innerHTML = '<div class="wrap"><p>&copy; ' + new Date().getFullYear() + " " + esc(SITE.name) + "</p></div>";
   }
+
+  /* About page: copy an email address to the clipboard */
+  document.querySelectorAll(".copy[data-email]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var done = function () {
+        btn.classList.add("is-copied");
+        btn.setAttribute("aria-label", "Copied");
+        setTimeout(function () {
+          btn.classList.remove("is-copied");
+          btn.setAttribute("aria-label", "Copy email address");
+        }, 1500);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(btn.getAttribute("data-email")).then(done, function () { });
+    });
+  });
 
   /* Reading page: "Must reads only" filter */
   var toggle = document.getElementById("must-only");
