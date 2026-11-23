@@ -26,31 +26,37 @@
       <div class="wrap">
         <h1>Travel</h1>
         <!-- EDIT: one sentence about your travels -->
-        <p class="lede">Places I have been for work, study and fun. Drag the globe to turn it, or pick a country.</p>
+        <p class="lede">Places I have been for work, study and fun. Drag the globe to turn it, or pick a country or place.</p>
+        <!-- EDIT: a quote you like, or delete this blockquote -->
+        <blockquote class="travel-quote">
+          <p>&ldquo;Not all those who wander are lost.&rdquo;</p>
+          <cite>J.R.R. Tolkien</cite>
+        </blockquote>
       </div>
     </section>
 
     <!-- ==========================================================
      TRAVEL
      EDIT: your trips are in assets/travel.js, in the list called TRIPS.
-     The globe, the buttons and the list below all build themselves from it.
+     The globe, the legend and the list beside it all build themselves from it.
      The trips there now are samples.
      ========================================================== -->
     <section class="band">
-      <div class="wrap">
+      <div class="wrap travel">
 
-        <div class="globe-wrap">
-          <svg id="globe" viewBox="0 0 800 500" role="img"
-            aria-label="Interactive globe showing places visited. The list of trips below has the same information as text."></svg>
-          <div class="globe-controls">
-            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-            <button type="button" id="zoom-reset" aria-label="Reset the globe">&#8634;</button>
-            <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+        <div class="globe-col">
+          <div class="globe-wrap">
+            <svg id="globe" viewBox="0 0 500 500" role="img"
+              aria-label="Interactive globe showing places visited. The list of countries beside it has the same information as text."></svg>
+            <div class="globe-controls">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-reset" aria-label="Reset the globe">&#8634;</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+            </div>
+            <ul class="globe-legend" id="globe-legend" aria-label="Show a country on the globe"></ul>
           </div>
+          <p class="globe-note" id="globe-note" hidden></p>
         </div>
-        <p class="globe-note" id="globe-note" hidden></p>
-
-        <ul class="filters" id="filters" aria-label="Show a country on the globe"></ul>
 
         <ul class="trips" id="trips"></ul>
         <noscript>

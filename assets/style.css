@@ -19,6 +19,8 @@
   --red: #C23B2E;        /* highlight accent: "now" dot, standout bars, map pins */
   --link: #8A1C2B;       /* text links such as "Open CV ↗" */
   --ocean: #FBFCFB;      /* globe water */
+  --ocean-hi: #F5F9FB;   /* globe water, lit side */
+  --ocean-lo: #D4E4EC;   /* globe water, shaded edge */
   --land: #CBD8CF;       /* globe land */
   --visited: #8FC4A9;    /* globe: countries you visited */
 
@@ -42,7 +44,9 @@
   --red: #F28B7B;
   --link: #F2A0A8;
   --ocean: #0B120F;
-  --land: #22332B;
+  --ocean-hi: #1B2C27;
+  --ocean-lo: #0A1310;
+  --land: #2A3D34;
   --visited: #2F6B4F;
 }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -402,49 +406,101 @@ section[id] { scroll-margin-top: 2rem; }
 /* ==========================================================
    10. TRAVEL (interactive globe, built by assets/travel.js)
    ========================================================== */
-.globe-wrap {
-  position: relative; margin-top: 1.5rem; overflow: hidden;
-  background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
+.travel-quote {
+  max-width: 38rem; margin: 1.5rem 0 0; padding: .15rem 0 .15rem 1.1rem;
+  border-left: 3px solid var(--line);
 }
-#globe { display: block; width: 100%; height: auto; max-height: 36rem; aspect-ratio: 16 / 10; cursor: grab; touch-action: pan-y; }
+.travel-quote p { margin: 0; font-style: italic; font-size: 1.1rem; line-height: 1.5; }
+.travel-quote cite {
+  display: block; margin-top: .3rem;
+  font-family: var(--font-display); font-style: normal; font-size: .85rem; color: var(--ink-soft);
+}
+
+/* Globe on the left, country list on the right */
+.travel {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start;
+}
+.globe-col { position: sticky; top: 1.5rem; }
+.globe-wrap {
+  position: relative; overflow: hidden; aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 50% 50%, var(--surface), var(--paper) 72%);
+  border: 1px solid var(--line); border-radius: 10px;
+}
+#globe { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 #globe:active { cursor: grabbing; }
 .globe-controls { position: absolute; top: .75rem; right: .75rem; display: flex; flex-direction: column; gap: .4rem; }
 .globe-controls button {
-  width: 2.25rem; height: 2.25rem; padding: 0; cursor: pointer;
-  font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; line-height: 1;
+  width: 2.1rem; height: 2.1rem; padding: 0; cursor: pointer;
+  font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; line-height: 1;
   color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
   transition: border-color .15s, color .15s;
 }
 .globe-controls button:hover { border-color: var(--green); color: var(--green); }
-.sphere { fill: var(--ocean); }
-.graticule { fill: none; stroke: var(--line); stroke-width: .6; }
-.rim { fill: none; stroke: var(--ink-soft); stroke-width: 1; opacity: .5; }
-.country { fill: var(--land); stroke: var(--paper); stroke-width: .5; }
-.country.visited { fill: var(--visited); }
-.pin { fill: var(--red); stroke: var(--paper); stroke-width: 1.5; }
-.pin-label { font-family: var(--font-display); font-weight: 600; font-size: 13px; fill: var(--ink); paint-order: stroke; stroke: var(--ocean); stroke-width: 3px; stroke-linejoin: round; }
+
+.atmo { fill: var(--ocean-lo); opacity: .8; }
+.ocean-hi { stop-color: var(--ocean-hi); }
+.ocean-lo { stop-color: var(--ocean-lo); }
+.sphere { fill: url(#ocean-fill); }
+.graticule { fill: none; stroke: var(--ink-soft); stroke-width: .5; opacity: .14; }
+.rim { fill: none; stroke: var(--ink-soft); stroke-width: 1; opacity: .3; }
+.country { fill: var(--land); stroke: var(--ocean-hi); stroke-width: .5; transition: fill .2s; }
+.country.visited { fill: var(--visited); fill: color-mix(in srgb, var(--c) 32%, var(--land)); }
+.country.visited.is-focus { fill: color-mix(in srgb, var(--c) 60%, var(--land)); }
+.halo { opacity: .6; pointer-events: none; transition: opacity .2s; }
+.pin { stroke: var(--paper); stroke-width: 1.5; cursor: pointer; transition: opacity .2s; }
+.halo.is-dim { opacity: .08; }
+.pin.is-dim { opacity: .3; }
+.pin-label {
+  font-family: var(--font-display); font-weight: 600; font-size: 13px; fill: var(--ink);
+  paint-order: stroke; stroke: var(--ocean-hi); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none;
+}
 .globe-note { margin: .75rem 0 0; color: var(--ink-soft); font-size: .95rem; }
 
-.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
-.filters button {
-  padding: .3rem 1rem; cursor: pointer;
-  font-family: var(--font-display); font-weight: 500; font-size: .95rem; line-height: 1.5;
-  color: var(--ink-soft); background: transparent; border: 1px solid var(--line); border-radius: 999px;
-  transition: background-color .15s, color .15s, border-color .15s;
+/* Legend in the bottom corner of the globe */
+.globe-legend {
+  position: absolute; left: .75rem; right: 3.5rem; bottom: .65rem;
+  display: flex; flex-wrap: wrap; gap: .1rem .3rem; margin: 0; padding: 0; list-style: none;
 }
-.filters button:hover { border-color: var(--green); color: var(--ink); }
-.filters button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--green-ink); }
+.globe-legend button {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .1rem .45rem; cursor: pointer;
+  font-family: var(--font-display); font-size: .76rem; line-height: 1.5; color: var(--ink-soft);
+  background: color-mix(in srgb, var(--paper) 70%, transparent); border: 0; border-radius: 999px;
+  transition: color .15s;
+}
+.globe-legend button::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--c); }
+.globe-legend button:hover, .globe-legend button[aria-pressed="true"] { color: var(--ink); }
+.globe-legend button[aria-pressed="true"] { font-weight: 600; }
 
-.trips { list-style: none; margin: 2.5rem 0 0; padding: 0; }
-.trip {
-  display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .5rem 2rem;
-  padding-block: 1.5rem; border-top: 1px solid var(--line);
+/* Country list */
+.trips { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.trip { position: relative; padding: 1.15rem 0 1.2rem 1rem; border-bottom: 1px solid var(--line); }
+.trip::before {
+  content: ""; position: absolute; left: 0; top: 1.2rem; bottom: 1.25rem; width: 3px; border-radius: 3px;
+  background: var(--c); opacity: 0; transition: opacity .15s;
 }
-.trip:last-child { border-bottom: 1px solid var(--line); }
-.trip h3 { font-size: 1.3rem; font-weight: 700; }
-.trip .when { margin-top: .25rem; }
-.trip ul { margin: 0; padding-left: 1.1rem; }
-.trip.is-active h3 { color: var(--green); }
+.trip.is-hover::before { opacity: .4; }
+.trip.is-active::before { opacity: 1; }
+.trip h3 { font-size: inherit; }
+.trip-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; padding: 0; cursor: pointer;
+  font: inherit; color: inherit; text-align: left; background: none; border: 0;
+}
+.trip-code {
+  min-width: 1.5rem; font-family: var(--font-display); font-size: .72rem; font-weight: 600;
+  letter-spacing: .08em; color: var(--ink-soft);
+}
+.trip-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; transition: color .15s; }
+.trip-when { font-family: var(--font-display); font-size: .8rem; font-weight: 500; color: var(--ink-soft); }
+.trip-head:hover .trip-name, .trip-head[aria-pressed="true"] .trip-name { color: var(--green); }
+.places { display: flex; flex-wrap: wrap; gap: .3rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+.place {
+  padding: .1rem .6rem; cursor: pointer;
+  font-family: var(--font-display); font-size: .85rem; line-height: 1.6; color: var(--ink-soft);
+  background: var(--surface); border: 1px solid transparent; border-radius: 999px;
+  transition: color .15s, border-color .15s;
+}
+.place:hover { color: var(--ink); border-color: var(--c); }
 
 /* ==========================================================
    11. RESPONSIVE
@@ -458,6 +514,9 @@ section[id] { scroll-margin-top: 2rem; }
   .dot { display: none; }
   .milestones { grid-template-columns: 1fr; margin-top: 1.5rem; }
   .milestones li { padding-bottom: 1.25rem; }
+  /* Travel: globe above the country list */
+  .travel { grid-template-columns: 1fr; }
+  .globe-col { position: static; }
 }
 @media (max-width: 760px) {
   .hero-grid { grid-template-columns: 1fr; }
@@ -470,7 +529,7 @@ section[id] { scroll-margin-top: 2rem; }
   .nav a { font-size: .9rem; }
   .projects { grid-template-columns: 1fr; }
   .entries > li { grid-template-columns: 1fr; }
-  .exp dl, .trip { grid-template-columns: 1fr; }
+  .exp dl { grid-template-columns: 1fr; }
   .exp dt { margin-top: .5rem; }
   .top-right { justify-content: flex-start; }
 }
