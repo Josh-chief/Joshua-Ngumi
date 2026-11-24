@@ -1,33 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reading | Joshua Ngumi</title>
-<meta name="description" content="Books, papers and articles Joshua Ngumi has read, grouped by month, with the must-reads starred.">
-<meta name="theme-color" content="#F3F5F2">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading | Joshua Ngumi</title>
+  <meta name="description"
+    content="Books, papers and articles Joshua Ngumi has read, grouped by month, with the must-reads starred.">
+  <meta name="theme-color" content="#F3F5F2">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.setAttribute("data-theme", "dark") } catch (e) { }</script>
 </head>
 
 <body>
-<header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header"></header>
 
-<main id="main">
+  <main id="main">
 
-<section class="page-head">
-  <div class="wrap">
-    <h1>Reading</h1>
-    <p class="lede">Books, papers and articles I have read, newest first. A star marks the ones I would recommend.</p>
-    <label class="toggle"><input type="checkbox" id="must-only"> Must reads only</label>
-  </div>
-</section>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Reading</h1>
+        <p class="lede">Books, papers and articles I have read, newest first. A star marks the ones I would recommend.
+        </p>
+        <label class="toggle"><input type="checkbox" id="must-only"> Must reads only</label>
+      </div>
+    </section>
 
-<!-- ==========================================================
+    <!-- ==========================================================
      READING LIST
      EDIT: each month is one <section data-month>. Each item is one <li>.
        data-reading="must"   shows the star and keeps the item when "Must reads only" is ticked
@@ -35,55 +40,58 @@
        Type label on the left: Book, Paper, Article, Course... any word you like.
      To add a month, copy a whole <section data-month> block above the others.
      ========================================================== -->
-<section class="band">
-  <div class="wrap">
+    <section class="band">
+      <div class="wrap">
 
-    <div data-month>
-      <h2 class="group-title">[Month Year]</h2>
-      <ul class="entries">
-        <li data-reading="must">
-          <p class="when">Book</p>
-          <div>
-            <h3><span class="star" aria-label="Must read">&#9733;</span><a href="#">[Title of a book you would recommend]</a></h3>
-            <p>[Author]. [One line on why it is worth reading.]</p>
-          </div>
-        </li>
-        <li data-reading="read">
-          <p class="when">Article</p>
-          <div>
-            <h3><a href="#">[Title of an article]</a></h3>
-            <p>[Author or publication]. [One line on what you took from it.]</p>
-          </div>
-        </li>
-      </ul>
-    </div>
+        <div data-month>
+          <h2 class="group-title">[Month Year]</h2>
+          <ul class="entries">
+            <li data-reading="must">
+              <p class="when">Book</p>
+              <div>
+                <h3><span class="star" aria-label="Must read">&#9733;</span><a href="#">[Title of a book you would
+                    recommend]</a></h3>
+                <p>[Author]. [One line on why it is worth reading.]</p>
+              </div>
+            </li>
+            <li data-reading="read">
+              <p class="when">Article</p>
+              <div>
+                <h3><a href="#">[Title of an article]</a></h3>
+                <p>[Author or publication]. [One line on what you took from it.]</p>
+              </div>
+            </li>
+          </ul>
+        </div>
 
-    <div data-month>
-      <h2 class="group-title">[Earlier month Year]</h2>
-      <ul class="entries">
-        <li data-reading="read">
-          <p class="when">Paper</p>
-          <div>
-            <h3><a href="#">[Title of a paper or report]</a></h3>
-            <p>[Authors]. [One line on what you took from it.]</p>
-          </div>
-        </li>
-        <li data-reading="must">
-          <p class="when">Course</p>
-          <div>
-            <h3><span class="star" aria-label="Must read">&#9733;</span><a href="#">[Title of a course or tutorial]</a></h3>
-            <p>[Provider]. [One line on why it is worth your time.]</p>
-          </div>
-        </li>
-      </ul>
-    </div>
+        <div data-month>
+          <h2 class="group-title">[Earlier month Year]</h2>
+          <ul class="entries">
+            <li data-reading="read">
+              <p class="when">Paper</p>
+              <div>
+                <h3><a href="#">[Title of a paper or report]</a></h3>
+                <p>[Authors]. [One line on what you took from it.]</p>
+              </div>
+            </li>
+            <li data-reading="must">
+              <p class="when">Course</p>
+              <div>
+                <h3><span class="star" aria-label="Must read">&#9733;</span><a href="#">[Title of a course or
+                    tutorial]</a></h3>
+                <p>[Provider]. [One line on why it is worth your time.]</p>
+              </div>
+            </li>
+          </ul>
+        </div>
 
-  </div>
-</section>
+      </div>
+    </section>
 
-</main>
+  </main>
 
-<footer class="site-footer" id="site-footer"></footer>
-<script src="assets/site.js"></script>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="assets/site.js"></script>
 </body>
+
 </html>
