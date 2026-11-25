@@ -397,7 +397,7 @@ section[id] { scroll-margin-top: 2rem; }
 .exp > li { padding-block: 2rem; border-top: 1px solid var(--line); }
 .exp > li:last-child { border-bottom: 1px solid var(--line); }
 .exp h3 { font-size: 1.4rem; font-weight: 700; }
-.exp h3 a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.exp h3 a { text-decoration: none; }
 .exp h3 a:hover { color: var(--green); }
 .exp .role-line { margin: .25rem 0 0; font-family: var(--font-display); font-weight: 500; color: var(--green); }
 .exp dl { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .6rem 2rem; margin: 1.25rem 0 0; }
