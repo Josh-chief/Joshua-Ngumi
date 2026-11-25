@@ -78,7 +78,7 @@
   var setTheme = function (theme, save) {
     root.setAttribute("data-theme", theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#101915" : "#F3F5F2");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#121212" : "#F3F5F2");
     if (themeBtn) {
       var label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
       themeBtn.setAttribute("aria-label", label);
