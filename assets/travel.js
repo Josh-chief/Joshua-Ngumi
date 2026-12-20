@@ -12,7 +12,9 @@
      period:  a year or a range, for example "2024" or "2023–2024".
      color:   optional. Leave it out and a color is picked for you.
      places:  name, lat (north is positive) and lng (east is positive).
-              To find coordinates, right-click a place in Google Maps and click the numbers. */
+              To find coordinates, right-click a place in Google Maps and click the numbers.
+              Optional: label is a shorter name for the globe, and labelDy moves that label
+              down, for places too close together to label side by side. */
   var TRIPS = [
     {
       country: "Kenya", code: "KE", period: "Home", places: [
@@ -26,7 +28,8 @@
     },
     {
       country: "France", code: "FR", period: "2024", places: [
-        { name: "Paris", lat: 48.8566, lng: 2.3522 }
+        { name: "Paris", lat: 48.8566, lng: 2.3522 },
+        { name: "Palace of Versailles (Château de Versailles)", label: "Palace of Versailles", labelDy: 16, lat: 48.8049, lng: 2.1204 }
       ]
     },
     {
@@ -112,7 +115,7 @@
   pins.append("title").text(function (d) { return d.place.name + ", " + d.trip.country; });
 
   var labels = labelsG.selectAll("text").data(allPlaces).enter().append("text")
-    .attr("class", "pin-label").text(function (d) { return d.place.name; });
+    .attr("class", "pin-label").text(function (d) { return d.place.label || d.place.name; });
 
   function facing(lng, lat) {
     return d3.geoDistance([lng, lat], [-rot[0], -rot[1]]) < Math.PI / 2 - 0.03;
@@ -136,7 +139,7 @@
     labels
       .attr("display", function (d) { return d.front && active !== "All" && d.trip.country === active ? null : "none"; })
       .attr("x", function (d) { return d.xy[0] + 10; })
-      .attr("y", function (d) { return d.xy[1] + 4; });
+      .attr("y", function (d) { return d.xy[1] + 4 + (d.place.labelDy || 0); });
   }
 
   /* Highlights the picked (or hovered) country everywhere: globe, legend and list */
