@@ -14,7 +14,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=4">
   <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.setAttribute("data-theme", "dark") } catch (e) { }</script>
 </head>
 
@@ -26,9 +26,56 @@
     <section class="page-head">
       <div class="wrap">
         <h1>Reading</h1>
-        <p class="lede">Books, papers and articles I have read, newest first. A star marks the ones I would recommend.
-        </p>
-        <label class="toggle"><input type="checkbox" id="must-only"> Must reads only</label>
+        <p class="lede">Books, papers and articles worth sharing. I am putting the list together now.</p>
+        <label class="toggle" hidden><input type="checkbox" id="must-only"> Must reads only</label>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+     COMING SOON
+     EDIT: when your reading list is ready, delete this whole section, then delete the
+     word "hidden" from the "Must reads only" label above and the reading list below.
+     ========================================================== -->
+    <section class="band">
+      <div class="wrap">
+        <svg class="soon" viewBox="0 0 800 480" role="img" aria-label="Coming soon: an open book with light and sketched ideas rising from its pages">
+          <defs>
+            <radialGradient id="soon-bg" cx="50%" cy="62%" r="75%"><stop offset="0" stop-color="#34424d"/><stop offset=".55" stop-color="#1b2228"/><stop offset="1" stop-color="#0d1013"/></radialGradient>
+            <radialGradient id="soon-light"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#d3ecff" stop-opacity=".8"/><stop offset=".6" stop-color="#8fc4ec" stop-opacity=".22"/><stop offset="1" stop-color="#8fc4ec" stop-opacity="0"/></radialGradient>
+            <linearGradient id="soon-left"><stop offset="0" stop-color="#a99a80"/><stop offset="1" stop-color="#fffdf6"/></linearGradient>
+            <linearGradient id="soon-right"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#a99a80"/></linearGradient>
+          </defs>
+          <rect width="800" height="480" fill="url(#soon-bg)"/>
+
+          <!-- Chalk sketches -->
+          <g class="soon-chalk">
+            <path d="M388 78v-8c-12-7-17-17-17-27a29 29 0 0 1 58 0c0 10-5 20-17 27v8zM390 86h20M394 93h12M400 70V48l-7-8M400 48l7-8M356 18l-9-6M444 18l9-6M352 46h-11M448 46h11"/>
+            <path d="M60 50v80h110M78 130v-25h14v25M102 130V86h14v44M126 130V96h14v34M150 130V66h14v64"/>
+            <path d="M630 50v80h115M636 120l24-22 20 10 26-34 32-16M724 56l14 2-5 13"/>
+            <circle cx="112" cy="262" r="32"/><path d="M80 262h64M112 230c-18 18-18 46 0 64M112 230c18 18 18 46 0 64M85 246h54M85 278h54"/>
+            <path d="M212 262h38v18a19 19 0 0 1-38 0zM250 266h6a8 8 0 0 1 0 16h-7M223 252c-5-6 5-9 0-16M237 252c-5-6 5-9 0-16"/>
+            <path d="M544 250h62v40h-62zM564 302h22M575 290v12M553 262h20M553 271h34M553 280h26"/>
+            <circle cx="662" cy="240" r="8"/><circle cx="662" cy="284" r="8"/><circle cx="702" cy="226" r="8"/><circle cx="702" cy="262" r="8"/><circle cx="702" cy="298" r="8"/><circle cx="742" cy="262" r="8"/>
+            <path d="M670 237l24-8M670 243l25 15M669 279l26-13M670 287l24 8M709 231l27 26M710 262h24M709 293l27-26"/>
+            <path d="M232 104a14 14 0 0 1 2-28 20 20 0 0 1 38-4 16 16 0 0 1 10 32zM528 72l12 24 26 4-19 18 5 26-24-12-23 12 4-26-19-18 26-4z"/>
+          </g>
+          <g class="soon-notes"><text x="296" y="292">y = &#946;x + &#949;</text><text x="462" y="246">&#931;</text><text x="318" y="246">&#8747;</text></g>
+
+          <!-- Light and floating sparks -->
+          <ellipse class="soon-glow" cx="400" cy="345" rx="250" ry="165" fill="url(#soon-light)"/>
+          <g class="soon-sparks"><circle cx="352" cy="318" r="2.5"/><circle cx="440" cy="300" r="3"/><circle cx="385" cy="270" r="2"/><circle cx="470" cy="330" r="2"/><circle cx="414" cy="322" r="2.5"/><circle cx="322" cy="336" r="2"/></g>
+
+          <!-- Book -->
+          <ellipse cx="400" cy="424" rx="330" ry="22" fill="#000" opacity=".5"/>
+          <path d="M400 416C340 378 220 376 84 400l30-38h572l30 38C580 376 460 378 400 416z" fill="#4a2f1d"/>
+          <path d="M400 402C340 368 230 366 98 390l22-28C230 336 340 338 400 372c60-34 170-36 280-10l22 28C570 366 460 368 400 402z" fill="#cdbd9f"/>
+          <g fill="none" stroke="#7d6a4c" stroke-width="1"><path d="M400 377C340 343 230 341 116 367M400 377C460 343 570 341 684 367"/><path d="M400 382C340 348 230 346 112 372M400 382C460 348 570 346 688 372"/><path d="M400 387C340 353 230 351 108 377M400 387C460 353 570 351 692 377"/><path d="M400 392C340 358 230 356 104 382M400 392C460 358 570 356 696 382"/><path d="M400 397C340 363 230 361 100 387M400 397C460 363 570 361 700 387"/></g>
+          <path d="M400 372C340 338 230 336 120 362l54-34c90-20 180-16 226 14z" fill="url(#soon-left)"/>
+          <path d="M400 372c60-34 170-36 280-10l-54-34c-90-20-180-16-226 14z" fill="url(#soon-right)"/>
+          <ellipse class="soon-glow" cx="400" cy="345" rx="95" ry="42" fill="url(#soon-light)"/>
+
+          <text class="soon-title" x="400" y="200" text-anchor="middle">Coming soon!</text>
+        </svg>
       </div>
     </section>
 
@@ -40,7 +87,7 @@
        Type label on the left: Book, Paper, Article, Course... any word you like.
      To add a month, copy a whole <section data-month> block above the others.
      ========================================================== -->
-    <section class="band">
+    <section class="band" hidden>
       <div class="wrap">
 
         <div data-month>

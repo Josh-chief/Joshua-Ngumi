@@ -1,33 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects | Joshua Ngumi</title>
-<meta name="description" content="Dashboards, analyses and reports by Joshua Ngumi, grouped by year.">
-<meta name="theme-color" content="#F3F5F2">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
-<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Joshua Ngumi</title>
+  <meta name="description" content="Dashboards, analyses and reports by Joshua Ngumi, grouped by year.">
+  <meta name="theme-color" content="#F3F5F2">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.setAttribute("data-theme", "dark") } catch (e) { }</script>
 </head>
 
 <body>
-<header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header"></header>
 
-<main id="main">
+  <main id="main">
 
-<section class="page-head">
-  <div class="wrap">
-    <h1>Projects</h1>
-    <!-- EDIT: one sentence about the kind of work you do -->
-    <p class="lede">Dashboards, analyses and reports. Each one starts with a question. Newest first.</p>
-  </div>
-</section>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Projects</h1>
+        <!-- EDIT: one sentence about the kind of work you do -->
+        <p class="lede">Dashboards, analyses and reports. Each one starts with a question. Newest first.</p>
+      </div>
+    </section>
 
-<!-- ==========================================================
+    <!-- ==========================================================
      PROJECTS, GROUPED BY YEAR
      EDIT: replace [Year] with a real year. Each project is one <li class="pub"> block.
      To add a project, copy a whole block. To remove one, delete its block.
@@ -35,168 +38,237 @@
        <img src="images/my-project.png" alt="Dashboard showing ...">
      Replace each href="#" with a real link, or delete the button you do not need.
      ========================================================== -->
-<section class="band">
-  <div class="wrap">
+    <section class="band">
+      <div class="wrap">
 
-    <h2 class="group-title">2026</h2>
-    <ul class="pubs">
+        <h2 class="group-title">2026</h2>
+        <ul class="pubs">
 
-      <li class="pub">
-        <div class="thumb">
-          <img src="assets/ewaste-devices-by-fy.png" alt="Chart showing e-waste devices collected per fiscal year in Kenya">
-        </div>
-        <div>
-          <h3>E-waste Collections Kenya</h3>
-          <p class="meta">ICT Authority of Kenya, 2026</p>
-          <p>Built a queryable database and interactive dashboard for 49,553 e-waste devices from 135 organisations. Cleaned inconsistent names, dates and totals across five fiscal years of Excel records.</p>
-          <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Streamlit</li><li>SQLite</li></ul>
-          <div class="pub-links">
-            <a class="btn-sm" href="https://ewaste-ict.streamlit.app/" target="_blank" rel="noopener noreferrer">Live dashboard</a>
-            <a class="btn-sm" href="https://github.com/Josh-chief/ewaste_project" target="_blank" rel="noopener noreferrer">Code</a>
-          </div>
-        </div>
-      </li>
+          <li class="pub">
+            <div class="thumb">
+              <img src="assets/ewaste-devices-by-fy.png"
+                alt="Chart showing e-waste devices collected per fiscal year in Kenya">
+            </div>
+            <div>
+              <h3>E-waste Collections Kenya</h3>
+              <p class="meta">ICT Authority of Kenya, 2026</p>
+              <p>Built a queryable database and interactive dashboard for 49,553 e-waste devices from 135 organisations.
+                Cleaned inconsistent names, dates and totals across five fiscal years of Excel records.</p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>PostgreSQL</li>
+                <li>Streamlit</li>
+                <li>SQLite</li>
+              </ul>
+              <div class="pub-links">
+                <a class="btn-sm" href="https://ewaste-ict.streamlit.app/" target="_blank"
+                  rel="noopener noreferrer">Live dashboard</a>
+                <a class="btn-sm" href="https://github.com/Josh-chief/ewaste_project" target="_blank"
+                  rel="noopener noreferrer">Code</a>
+              </div>
+            </div>
+          </li>
 
-      <li class="pub">
-        <div class="thumb">
-          <img src="assets/walart-volatility-diurnal.png" alt="Chart of Walmart volatility by time of day">
-        </div>
-        <div>
-          <h3>Walmart Volatility Forecasting</h3>
-          <p class="meta">Independent research project, 2026</p>
-          <p>Forecast Walmart stock volatility from hourly data using GARCH, GJR-GARCH, Student-t and HAR realised-variance models. The analysis found that overnight returns and intraday seasonality materially improve volatility estimates.</p>
-          <ul class="tags"><li>Python</li><li>GARCH</li><li>HAR-RV</li><li>VaR</li></ul>
-          <div class="pub-links">
-            <a class="btn-sm" href="https://github.com/Josh-chief/Walart_Volatility_Model/blob/main/paper/main.pdf" target="_blank" rel="noopener noreferrer">Read paper</a>
-            <a class="btn-sm" href="https://github.com/Josh-chief/Walart_Volatility_Model" target="_blank" rel="noopener noreferrer">Code</a>
-          </div>
-        </div>
-      </li>
+          <li class="pub">
+            <div class="thumb">
+              <img src="assets/walart-volatility-diurnal.png" alt="Chart of Walmart volatility by time of day">
+            </div>
+            <div>
+              <h3>Walmart Volatility Forecasting</h3>
+              <p class="meta">Independent research project, 2026</p>
+              <p>Forecast Walmart stock volatility from hourly data using GARCH, GJR-GARCH, Student and HAR
+                realised-variance models. The analysis found that overnight returns and intraday seasonality materially
+                improve volatility estimates.</p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>GARCH</li>
+                <li>HAR-RV</li>
+                <li>VaR</li>
+              </ul>
+              <div class="pub-links">
+                <a class="btn-sm" href="https://github.com/Josh-chief/Walart_Volatility_Model/blob/main/paper/main.pdf"
+                  target="_blank" rel="noopener noreferrer">Read paper</a>
+                <a class="btn-sm" href="https://github.com/Josh-chief/Walart_Volatility_Model" target="_blank"
+                  rel="noopener noreferrer">Code</a>
+              </div>
+            </div>
+          </li>
 
-      <li class="pub">
-        <div class="thumb">
-          <img src="assets/unemployment-rate-model-skill.png" alt="Chart comparing machine-learning model skill against a naive unemployment forecast">
-        </div>
-        <div>
-          <h3>Global Unemployment Forecasting</h3>
-          <p class="meta">Independent research project, 2026</p>
-          <p>Compared Elastic Net, Random Forest and XGBoost with statistical baselines for rolling-origin forecasts across 187 countries. The strict 2010–2024 backtest found that the best model improved RMSE by only 1.3%, with no statistically significant advantage over the persistence forecast.</p>
-          <ul class="tags"><li>Python</li><li>Elastic Net</li><li>Random Forest</li><li>XGBoost</li><li>Time-series forecasting</li></ul>
-          <div class="pub-links">
-            <a class="btn-sm" href="https://github.com/Josh-chief/Unemployment_Rate/blob/main/Unemployment_Rates.ipynb" target="_blank" rel="noopener noreferrer">Notebook</a>
-            <a class="btn-sm" href="https://github.com/Josh-chief/Unemployment_Rate" target="_blank" rel="noopener noreferrer">Code</a>
-          </div>
-        </div>
-      </li>
+          <li class="pub">
+            <div class="thumb">
+              <img src="assets/unemployment-rate-model-skill.png"
+                alt="Chart comparing machine-learning model skill against a naive unemployment forecast">
+            </div>
+            <div>
+              <h3>Global Unemployment Forecasting</h3>
+              <p class="meta">Independent research project, 2026</p>
+              <p>Compared Elastic Net, Random Forest and XGBoost with statistical baselines for rolling-origin forecasts
+                across 187 countries. The strict 2010–2024 backtest found that the best model improved RMSE by only
+                1.3%, with no statistically significant advantage over the persistence forecast.</p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>Elastic Net</li>
+                <li>Random Forest</li>
+                <li>XGBoost</li>
+                <li>Time-series forecasting</li>
+              </ul>
+              <div class="pub-links">
+                <a class="btn-sm"
+                  href="https://github.com/Josh-chief/Unemployment_Rate/blob/main/Unemployment_Rates.ipynb"
+                  target="_blank" rel="noopener noreferrer">Notebook</a>
+                <a class="btn-sm" href="https://github.com/Josh-chief/Unemployment_Rate" target="_blank"
+                  rel="noopener noreferrer">Code</a>
+              </div>
+            </div>
+          </li>
 
-      <li class="pub">
-        <div class="thumb">
-          <svg viewBox="0 0 320 200" role="img" aria-labelledby="customer-segments-title">
-            <title id="customer-segments-title">Illustration of two customer segments</title>
-            <rect width="320" height="200" fill="#E8EEE9"></rect>
-            <path d="M48 30v132h232" fill="none" stroke="#4A5A52" stroke-width="2"></path>
-            <g fill="#0E6B43">
-              <circle cx="92" cy="120" r="7"></circle><circle cx="112" cy="136" r="7"></circle>
-              <circle cx="132" cy="111" r="7"></circle><circle cx="150" cy="143" r="7"></circle>
-              <circle cx="166" cy="123" r="7"></circle><circle cx="120" cy="94" r="7"></circle>
-            </g>
-            <g fill="#C23B2E">
-              <circle cx="211" cy="73" r="7"></circle><circle cx="231" cy="93" r="7"></circle>
-              <circle cx="250" cy="60" r="7"></circle><circle cx="267" cy="83" r="7"></circle>
-              <circle cx="230" cy="48" r="7"></circle><circle cx="193" cy="91" r="7"></circle>
-            </g>
-            <text x="88" y="184" fill="#4A5A52" font-family="Arial, sans-serif" font-size="12">Segment 1</text>
-            <text x="209" y="184" fill="#4A5A52" font-family="Arial, sans-serif" font-size="12">Segment 2</text>
-          </svg>
-        </div>
-        <div>
-          <h3>Customer Segmentation with K-Means</h3>
-          <p class="meta">Independent machine-learning project, 2026</p>
-          <p>Standardized seven demographic and financial features and compared cluster counts using the elbow method and silhouette score. The final model segments 850 customers into two groups, with a silhouette score of 0.3812.</p>
-          <ul class="tags"><li>Python</li><li>Pandas</li><li>Scikit-learn</li><li>K-Means</li></ul>
-          <div class="pub-links">
-            <a class="btn-sm" href="https://github.com/Josh-chief/Customer-Segmentation-Using-K-Means-Clustering/blob/main/Cust_Segmentation.ipynb" target="_blank" rel="noopener noreferrer">Notebook</a>
-            <a class="btn-sm" href="https://github.com/Josh-chief/Customer-Segmentation-Using-K-Means-Clustering" target="_blank" rel="noopener noreferrer">Code</a>
-          </div>
-        </div>
-      </li>
+          <li class="pub">
+            <div class="thumb">
+              <svg viewBox="0 0 320 200" role="img" aria-labelledby="customer-segments-title">
+                <title id="customer-segments-title">Illustration of two customer segments</title>
+                <rect width="320" height="200" fill="#E8EEE9"></rect>
+                <path d="M48 30v132h232" fill="none" stroke="#4A5A52" stroke-width="2"></path>
+                <g fill="#0E6B43">
+                  <circle cx="92" cy="120" r="7"></circle>
+                  <circle cx="112" cy="136" r="7"></circle>
+                  <circle cx="132" cy="111" r="7"></circle>
+                  <circle cx="150" cy="143" r="7"></circle>
+                  <circle cx="166" cy="123" r="7"></circle>
+                  <circle cx="120" cy="94" r="7"></circle>
+                </g>
+                <g fill="#C23B2E">
+                  <circle cx="211" cy="73" r="7"></circle>
+                  <circle cx="231" cy="93" r="7"></circle>
+                  <circle cx="250" cy="60" r="7"></circle>
+                  <circle cx="267" cy="83" r="7"></circle>
+                  <circle cx="230" cy="48" r="7"></circle>
+                  <circle cx="193" cy="91" r="7"></circle>
+                </g>
+                <text x="88" y="184" fill="#4A5A52" font-family="Arial, sans-serif" font-size="12">Segment 1</text>
+                <text x="209" y="184" fill="#4A5A52" font-family="Arial, sans-serif" font-size="12">Segment 2</text>
+              </svg>
+            </div>
+            <div>
+              <h3>Customer Segmentation with K-Means</h3>
+              <p class="meta">Independent machine-learning project, 2026</p>
+              <p>Standardized seven demographic and financial features and compared cluster counts using the elbow
+                method and silhouette score. The final model segments 850 customers into two groups, with a silhouette
+                score of 0.3812.</p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>Pandas</li>
+                <li>Scikit-learn</li>
+                <li>K-Means</li>
+              </ul>
+              <div class="pub-links">
+                <a class="btn-sm"
+                  href="https://github.com/Josh-chief/Customer-Segmentation-Using-K-Means-Clustering/blob/main/Cust_Segmentation.ipynb"
+                  target="_blank" rel="noopener noreferrer">Notebook</a>
+                <a class="btn-sm" href="https://github.com/Josh-chief/Customer-Segmentation-Using-K-Means-Clustering"
+                  target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
+            </div>
+          </li>
 
-    </ul>
+        </ul>
 
-    <h2 class="group-title">2025</h2>
-    <ul class="pubs">
+        <h2 class="group-title">2025</h2>
+        <ul class="pubs">
 
-      <li class="pub">
-        <div class="thumb">
-          <img src="assets/future-elderly-stusup.png" alt="StuSup concept for intergenerational learning and personalised elderly care">
-        </div>
-        <div>
-          <h3>Future Elderly — StuSup</h3>
-          <p class="meta">GOAT Team / OpenLab Stockholm, 2025</p>
-          <p>Redefined the challenge of engaging future senior residents and developed StuSup, a master's-level intergenerational programme combining social work, workshops, cultural events and mentoring to improve trust and personalised elderly care.</p>
-          <ul class="tags"><li>Service design</li><li>Design thinking</li><li>Stakeholder research</li><li>Intergenerational learning</li></ul>
-          <div class="pub-links">
-            <a class="btn-sm" href="https://openlabsthlm.se/student-projects/future-elderly/" target="_blank" rel="noopener noreferrer">View project</a>
-            <a class="btn-sm" href="https://www.dropbox.com/scl/fi/w1og9rfmrrjb70lfzyaa4/oldestgoat_LATE_33672_1362766_Final-project-report_17.01.2025_GOAT-Team.pdf?rlkey=2mabfkmbckju8wyxr1gn2hqps&st=fe9whbvp&dl=0" target="_blank" rel="noopener noreferrer">Read report</a>
-          </div>
-        </div>
-      </li>
+          <li class="pub">
+            <div class="thumb">
+              <img src="assets/future-elderly-stusup.png"
+                alt="StuSup concept for intergenerational learning and personalised elderly care">
+            </div>
+            <div>
+              <h3>Future Elderly-StuSup</h3>
+              <p class="meta">GOAT Team / OpenLab Stockholm, 2025</p>
+              <p>Redefined the challenge of engaging future senior residents and developed StuSup, a master's-level
+                intergenerational programme combining social work, workshops, cultural events and mentoring to improve
+                trust and personalised elderly care.</p>
+              <ul class="tags">
+                <li>Service design</li>
+                <li>Design thinking</li>
+                <li>Stakeholder research</li>
+                <li>Intergenerational learning</li>
+              </ul>
+              <div class="pub-links">
+                <a class="btn-sm" href="https://openlabsthlm.se/student-projects/future-elderly/" target="_blank"
+                  rel="noopener noreferrer">View project</a>
+                <a class="btn-sm"
+                  href="https://www.dropbox.com/scl/fi/w1og9rfmrrjb70lfzyaa4/oldestgoat_LATE_33672_1362766_Final-project-report_17.01.2025_GOAT-Team.pdf?rlkey=2mabfkmbckju8wyxr1gn2hqps&st=fe9whbvp&dl=0"
+                  target="_blank" rel="noopener noreferrer">Read report</a>
+              </div>
+            </div>
+          </li>
 
-    </ul>
+        </ul>
 
-    <h2 class="group-title">2024</h2>
-    <ul class="pubs">
+        <h2 class="group-title">2024</h2>
+        <ul class="pubs">
 
-      <li class="pub">
-        <div class="thumb">
-          <svg viewBox="0 0 320 200" role="img" aria-labelledby="student-performance-title">
-            <title id="student-performance-title">Illustration of student performance prediction inputs and score output</title>
-            <rect width="320" height="200" fill="#E8EEE9"></rect>
-            <path d="M48 30v132h232" fill="none" stroke="#4A5A52" stroke-width="2"></path>
-            <rect x="58" y="120" width="32" height="42" rx="3" fill="#A6C5B2"></rect>
-            <rect x="104" y="93" width="32" height="69" rx="3" fill="#73A78A"></rect>
-            <rect x="150" y="68" width="32" height="94" rx="3" fill="#3D8062"></rect>
-            <rect x="196" y="45" width="32" height="117" rx="3" fill="#0E6B43"></rect>
-            <text x="54" y="184" fill="#4A5A52" font-family="Arial, sans-serif" font-size="11">Background</text>
-            <text x="202" y="184" fill="#4A5A52" font-family="Arial, sans-serif" font-size="11">Score</text>
-          </svg>
-        </div>
-        <div>
-          <h3>Student Performance Model</h3>
-          <p class="meta">Independent machine-learning project, 2024</p>
-          <p>A Flask web application that uses a trained machine-learning model to estimate a student's math score from their background, reading score and writing score.</p>
-          <ul class="tags"><li>Python</li><li>Flask</li><li>Scikit-learn</li><li>Machine learning</li></ul>
-          <div class="pub-links">
-            <a class="btn-sm" href="https://studentperfomancemodelendtoend.onrender.com/" target="_blank" rel="noopener noreferrer">Live app</a>
-            <a class="btn-sm" href="https://github.com/Josh-chief/StudentPerfomanceModelEndToEnd.git" target="_blank" rel="noopener noreferrer">Code</a>
-          </div>
-        </div>
-      </li>
+          <li class="pub">
+            <div class="thumb">
+              <svg viewBox="0 0 320 200" role="img" aria-labelledby="student-performance-title">
+                <title id="student-performance-title">Illustration of student performance prediction inputs and score
+                  output</title>
+                <rect width="320" height="200" fill="#E8EEE9"></rect>
+                <path d="M48 30v132h232" fill="none" stroke="#4A5A52" stroke-width="2"></path>
+                <rect x="58" y="120" width="32" height="42" rx="3" fill="#A6C5B2"></rect>
+                <rect x="104" y="93" width="32" height="69" rx="3" fill="#73A78A"></rect>
+                <rect x="150" y="68" width="32" height="94" rx="3" fill="#3D8062"></rect>
+                <rect x="196" y="45" width="32" height="117" rx="3" fill="#0E6B43"></rect>
+                <text x="54" y="184" fill="#4A5A52" font-family="Arial, sans-serif" font-size="11">Background</text>
+                <text x="202" y="184" fill="#4A5A52" font-family="Arial, sans-serif" font-size="11">Score</text>
+              </svg>
+            </div>
+            <div>
+              <h3>Student Performance Model</h3>
+              <p class="meta">Independent machine-learning project, 2024</p>
+              <p>A Flask web application that uses a trained machine-learning model to estimate a student's math score
+                from their background, reading score and writing score.</p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>Flask</li>
+                <li>Scikit-learn</li>
+                <li>Machine learning</li>
+              </ul>
+              <div class="pub-links">
+                <a class="btn-sm" href="https://studentperfomancemodelendtoend.onrender.com/" target="_blank"
+                  rel="noopener noreferrer">Live app</a>
+                <a class="btn-sm" href="https://github.com/Josh-chief/StudentPerfomanceModelEndToEnd.git"
+                  target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
+            </div>
+          </li>
 
-    </ul>
+        </ul>
 
-    <!-- EDIT: certifications, newest first. Copy a line to add one. -->
-    <h2 class="group-title">Certifications</h2>
-    <ul class="plain-list">
-      <li><strong>Foundations of Data Science</strong><span>Coursera, 2026</span></li>
-      <li><strong>Data Analytics Essentials</strong><span>Cisco Networking Academy, 2026</span></li>
-      <li><strong>Introduction to Data Science</strong><span>Cisco Networking Academy, 2026</span></li>
-      <li><strong>Machine Learning Foundations: Statistics</strong><span>LinkedIn, 2026</span></li>
-      <li><strong>Analyzing and Visualizing Data with Microsoft Power BI</strong><span>Great Learning, 2024</span></li>
-    </ul>
+        <!-- EDIT: certifications, newest first. Copy a line to add one. -->
+        <h2 class="group-title">Certifications</h2>
+        <ul class="plain-list">
+          <li><strong>Foundations of Data Science</strong><span>Coursera, 2026</span></li>
+          <li><strong>Data Analytics Essentials</strong><span>Cisco Networking Academy, 2026</span></li>
+          <li><strong>Introduction to Data Science</strong><span>Cisco Networking Academy, 2026</span></li>
+          <li><strong>Machine Learning Foundations: Statistics</strong><span>LinkedIn, 2026</span></li>
+          <li><strong>Analyzing and Visualizing Data with Microsoft Power BI</strong><span>Great Learning, 2024</span>
+          </li>
+        </ul>
 
-    <!-- EDIT: talks, mentoring, volunteering, user groups. Copy a line to add one. -->
-    <h2 class="group-title">Community</h2>
-    <ul class="plain-list">
-      <li><strong>Mentor, Saint Martin (CSA)</strong><span>Nyahururu, January 2023 to present. Academic guidance, personal development and computer literacy for a cohort of young boys.</span></li>
-    </ul>
+        <!-- EDIT: talks, mentoring, volunteering, user groups. Copy a line to add one. -->
+        <h2 class="group-title">Community</h2>
+        <ul class="plain-list">
+          <li><strong>Mentor, Saint Martin (CSA)</strong><span>Nyahururu, January 2023 to present. Academic guidance,
+              personal development and computer literacy for a cohort of young boys.</span></li>
+        </ul>
 
-  </div>
-</section>
+      </div>
+    </section>
 
-</main>
+  </main>
 
-<footer class="site-footer" id="site-footer"></footer>
-<script src="assets/site.js?v=3"></script>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="assets/site.js?v=3"></script>
 </body>
+
 </html>

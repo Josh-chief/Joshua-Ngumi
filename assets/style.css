@@ -479,6 +479,12 @@ section[id] { scroll-margin-top: 2rem; }
 .globe-legend button[aria-pressed="true"] { font-weight: 600; }
 
 /* Country list */
+/* Columns match the photo shapes (4:3 and 3:4) so both end up the same height */
+.postcards { display: grid; grid-template-columns: 16fr 9fr; gap: 1.25rem; margin-top: 2rem; }
+.travel-photo { margin: 0; }
+.travel-photo img { display: block; width: 100%; height: auto; }
+.travel-photo figcaption { margin-top: .6rem; font-size: .9rem; color: var(--ink-soft); }
+.travel-photo figcaption strong { display: block; color: var(--ink); }
 .trips { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .trip { position: relative; padding: 1.15rem 0 1.2rem 1rem; border-bottom: 1px solid var(--line); }
 .trip::before {
@@ -522,6 +528,7 @@ section[id] { scroll-margin-top: 2rem; }
   .milestones li { padding-bottom: 1.25rem; }
   /* Travel: globe above the country list */
   .travel { grid-template-columns: 1fr; }
+  .postcards { grid-template-columns: 1fr; }
   .globe-col { position: static; }
 }
 @media (max-width: 760px) {
@@ -545,3 +552,21 @@ section[id] { scroll-margin-top: 2rem; }
   .plot, .dot { animation: none; }
   * { transition-duration: 0s !important; }
 }
+
+/* ==========================================================
+   READING: "Coming soon" illustration (always dark, like a chalkboard)
+   ========================================================== */
+.toggle[hidden] { display: none; }
+.soon { display: block; width: 100%; max-width: 52rem; height: auto; margin-inline: auto; border-radius: 4px; }
+.soon-chalk { fill: none; stroke: #DCE8F0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .42; }
+.soon-notes { fill: #DCE8F0; opacity: .5; font: italic 24px var(--font-body); }
+.soon-title { fill: #F0D9A0; font: 600 76px var(--font-body); letter-spacing: -.01em; }
+.soon-sparks { fill: #FFF; }
+@media (prefers-reduced-motion: no-preference) {
+  .soon-glow { animation: soon-glow 5s ease-in-out infinite alternate; }
+  .soon-sparks circle { animation: soon-rise 5s ease-out infinite; }
+  .soon-sparks circle:nth-child(2n) { animation-delay: -1.7s; }
+  .soon-sparks circle:nth-child(3n) { animation-delay: -3.2s; }
+}
+@keyframes soon-glow { from { opacity: .7; } to { opacity: 1; } }
+@keyframes soon-rise { from { transform: translateY(20px); opacity: 0; } 30% { opacity: .9; } to { transform: translateY(-70px); opacity: 0; } }
